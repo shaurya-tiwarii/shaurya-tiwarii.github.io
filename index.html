@@ -867,10 +867,10 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
       <div class="p-body">
         <div class="p-idx">PROJECT - 04 · 2025</div>
         <h3>AI DMS Chatbot</h3>
-        <p class="p-desc">Company documents are where answers go to die: nobody reads the 40-page handbook. The AI DMS Chatbot makes them conversational. A real RAG pipeline (LangChain chunking, embeddings, ChromaDB vector store, top-k retrieval) grounds every Gemini answer in retrieved document chunks with citations, so it answers from your documents instead of making things up.</p>
-        <div class="p-outcome"><b>OUTCOME</b>Real RAG, not keyword search: every answer's grounded in retrieved document chunks.</div>
-        <div class="p-tags"><span>LangChain</span><span>ChromaDB</span><span>Gemini</span><span>Python</span><span>RAG</span></div>
-        <div class="p-foot"><span class="p-link">▸ PIPELINE: CHUNK → EMBED → RETRIEVE → ANSWER</span><a class="p-code" href="https://github.com/shaurya-tiwarii/ai-dms-chatbot" target="_blank" rel="noopener">view code on github →</a></div>
+        <p class="p-desc">Company documents are where answers go to die: nobody reads the 40-page handbook. The AI DMS Chatbot makes them conversational. Upload a PDF, DOCX or TXT file, the app extracts the document text, and Gemini answers using only that text, saying the information is not present when the document does not contain the answer, instead of making things up. Follow-up questions are answered in context from the same document.</p>
+        <div class="p-outcome"><b>OUTCOME</b>Document-grounded answers: every reply comes from the uploaded document, and when the answer is not in the document, the bot says so instead of inventing one.</div>
+        <div class="p-tags"><span>Flask</span><span>Gemini</span><span>Python</span></div>
+        <div class="p-foot"><span class="p-link">▸ PIPELINE: UPLOAD → EXTRACT → GEMINI → ANSWER</span><a class="p-code" href="https://github.com/shaurya-tiwarii/ai-dms-chatbot" target="_blank" rel="noopener">view code on github →</a></div>
       </div>
     </article>
   </div>
