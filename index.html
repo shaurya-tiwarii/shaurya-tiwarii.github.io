@@ -472,7 +472,7 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
 .d-float{position:absolute;top:8px;right:12px;font-size:.6rem;letter-spacing:.08em;color:#0a0a0b;background:var(--lime);border-radius:99px;padding:5px 12px;font-weight:700;font-family:var(--font-m);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;z-index:3;box-shadow:0 8px 24px rgba(190,242,100,.35)}
 .d-float.show{opacity:1;transform:none;animation:bob 4s ease-in-out .6s infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
-.d-qpwrap,.d-dmswrap{display:grid;grid-template-columns:148px 1fr;gap:12px}
+.d-qpwrap,.d-foliowrap{display:grid;grid-template-columns:148px 1fr;gap:12px}
 .d-side{border-right:1px solid var(--line);padding-right:10px;min-width:0}
 .d-side ul{list-style:none;margin:0}
 .d-side li{font-size:.6rem;color:var(--mut);padding:6px 8px;border-radius:8px;margin-bottom:4px;border:1px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-m)}
@@ -510,7 +510,7 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
 .d-thumb{height:84px}
 /* ---------- demo vertical fill + bottom anchors ---------- */
 .demo .d-body{display:flex;flex-direction:column}
-.d-qpwrap,.d-vidwrap,.d-dmswrap{flex:1;min-height:0}
+.d-qpwrap,.d-vidwrap,.d-foliowrap{flex:1;min-height:0}
 .d-chat{height:100%}
 .d-log{flex:none;margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
 .d-log p{display:none;font-size:.6rem;color:var(--mut);margin:3px 0;font-family:var(--font-m)}
@@ -540,7 +540,7 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
 .btn .ic{width:16px;height:16px}
 @media(max-width:900px){
   .nav-soc{display:none}
-  .d-qpwrap,.d-dmswrap{grid-template-columns:1fr}
+  .d-qpwrap,.d-foliowrap{grid-template-columns:1fr}
   .d-side{display:none}
   .d-vidwrap{grid-template-columns:1fr}
   .d-vidside{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:8px}
@@ -836,10 +836,10 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
     </article>
     <article class="proj rv" data-tilt>
       <div class="p-img">
-      <div class="demo demo-dms" id="demo-dms" role="img" aria-label="Animated demo of the AI DMS chatbot answering a question from documents">
-        <div class="d-title"><span class="dots"><i></i><i></i><i></i></span>AI DMS · ASSISTANT<span class="d-sample">SAMPLE</span></div>
+      <div class="demo demo-folio" id="demo-folio" role="img" aria-label="Animated demo of the Folio chatbot answering a question from documents">
+        <div class="d-title"><span class="dots"><i></i><i></i><i></i></span>FOLIO · ASSISTANT<span class="d-sample">SAMPLE</span></div>
         <div class="d-body">
-          <div class="d-dmswrap">
+          <div class="d-foliowrap">
             <aside class="d-side">
               <span class="d-label">DOCUMENTS</span>
               <ul>
@@ -866,11 +866,11 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
     </div>
       <div class="p-body">
         <div class="p-idx">PROJECT - 04 · 2025</div>
-        <h3>AI DMS Chatbot</h3>
-        <p class="p-desc">Company documents are where answers go to die: nobody reads the 40-page handbook. The AI DMS Chatbot makes them conversational. Upload a PDF, DOCX or TXT file, the app extracts the document text, and Gemini answers using only that text, saying the information is not present when the document does not contain the answer, instead of making things up. Follow-up questions are answered in context from the same document.</p>
-        <div class="p-outcome"><b>OUTCOME</b>Document-grounded answers: every reply comes from the uploaded document, and when the answer is not in the document, the bot says so instead of inventing one.</div>
-        <div class="p-tags"><span>Flask</span><span>Gemini</span><span>Python</span></div>
-        <div class="p-foot"><span class="p-link">▸ PIPELINE: UPLOAD → EXTRACT → GEMINI → ANSWER</span><a class="p-code" href="https://github.com/shaurya-tiwarii/ai-dms-chatbot" target="_blank" rel="noopener">view code on github →</a></div>
+        <h3>Folio</h3>
+        <p class="p-desc">Company documents are where answers go to die: nobody reads the 40-page handbook. Folio makes them conversational. Upload a PDF, DOCX or TXT file and it is chunked, embedded, and stored in a ChromaDB vector store; every question retrieves the top-k most relevant chunks and Gemini answers only from those, with sources cited, saying the information is not present when the document does not contain the answer instead of making things up. Follow-up questions are answered in context from the same document.</p>
+        <div class="p-outcome"><b>OUTCOME</b>Document-grounded answers: every reply comes from the most relevant retrieved chunks, with sources cited, and when the answer is not in the document, the bot says so instead of inventing one.</div>
+        <div class="p-tags"><span>Flask</span><span>Gemini</span><span>Python</span><span>ChromaDB</span></div>
+        <div class="p-foot"><span class="p-link">▸ PIPELINE: UPLOAD → CHUNK → EMBED → RETRIEVE → ANSWER</span><a class="p-code" href="https://folio-nm0e.onrender.com" target="_blank" rel="noopener">live site →</a><a class="p-code" href="https://github.com/shaurya-tiwarii/folio" target="_blank" rel="noopener">view code on github →</a></div>
       </div>
     </article>
   </div>
@@ -1092,7 +1092,7 @@ var termLines=[
   ['t-dim','$ cat focus.txt'],
   ['t-w','full-stack applications · applied AI systems'],
   ['t-dim','$ ls ~/projects'],
-  ['t-lime','aura/  querypilot/  vidsum/  ai-dms-chatbot/'],
+  ['t-lime','aura/  querypilot/  vidsum/  folio/'],
   ['t-dim','$ tail -f build.log'],
   ['t-lime','querypilot: 21/21 guardrail tests green ✓'],
   ['t-lime','aura: api + db + frontend healthy ✓'],
@@ -1385,10 +1385,10 @@ demo('demo-vid',
   }
 );
 
-/* ---------------- AI DMS Chatbot ---------------- */
+/* ---------------- Folio ---------------- */
 var CHAT_A = 'Employees get 12 paid sick days per year [1]. Unused days don\u2019t carry over [2].';
 var CHAT_B = 'Raise it in the HR portal - approvals usually land within 2 days [2].';
-demo('demo-dms',
+demo('demo-folio',
   function reset(root){
     qsa(root, '.d-bub').forEach(function(b){ b.classList.remove('show'); });
     root.querySelector('.d-bottext').textContent = '';
