@@ -320,6 +320,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 .p-tags span{font-family:var(--font-m);font-size:.72rem;border:1px solid var(--line);border-radius:99px;padding:5px 13px;color:var(--mut);transition:.3s}
 .proj:hover .p-tags span{border-color:rgba(190,242,100,.45);color:var(--ink)}
 .p-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:6px}
+.arch .p-foot{justify-content:flex-start}
 .p-link{font-family:var(--font-m);font-size:.82rem;color:var(--lime);letter-spacing:.08em}
 .p-code{font-family:var(--font-m);font-size:.78rem;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:8px 18px;transition:.3s}
 .p-code:hover{color:var(--lime);border-color:rgba(190,242,100,.5)}
@@ -642,9 +643,9 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
 
 <!-- STATS -->
 <div class="stats">
-  <div class="stat rv"><div class="n" data-count="8">0</div><div class="l">PROJECTS BUILT</div></div>
+  <div class="stat rv"><div class="n" data-count="10">0</div><div class="l">PROJECTS BUILT</div></div>
   <div class="stat rv"><div class="n" data-count="2">0</div><div class="l">IN ACTIVE DEVELOPMENT</div></div>
-  <div class="stat rv"><div class="n" data-count="4">0</div><div class="l">AI-POWERED SYSTEMS</div></div>
+  <div class="stat rv"><div class="n" data-count="6">0</div><div class="l">AI-POWERED SYSTEMS</div></div>
   <div class="stat rv"><div class="n">’27</div><div class="l">GRADUATING · B.E. IT</div></div>
 </div>
 
@@ -703,7 +704,7 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
 <!-- WORK -->
 <section id="work">
   <div class="sec-head rv"><span class="sec-num">03</span><h2 class="sec-title">selected <span class="thin">work</span></h2></div>
-  <p class="sec-sub rv">Eight builds, strongest first: featured work here, earlier builds below.</p>
+  <p class="sec-sub rv">Ten builds, strongest first: featured work here, earlier builds below.</p>
   <div class="proj-grid">
     <article class="proj rv" data-tilt>
       <div class="p-img"><span class="p-status">★ FLAGSHIP</span>
@@ -873,6 +874,41 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
         <div class="p-foot"><span class="p-link">▸ PIPELINE: UPLOAD → CHUNK → EMBED → RETRIEVE → ANSWER</span><a class="p-code" href="https://folio-nm0e.onrender.com" target="_blank" rel="noopener">live site →</a><a class="p-code" href="https://github.com/shaurya-tiwarii/folio" target="_blank" rel="noopener">view code on github →</a></div>
       </div>
     </article>
+    <article class="proj rv" data-tilt>
+      <div class="p-img">
+      <div class="demo" id="demo-airauth" role="img" aria-label="Demo of AirAuth: enrol once, sign in air, verify the sealed document">
+        <div class="d-title"><span class="dots"><i></i><i></i><i></i></span>AIRAUTH · SIGN<span class="d-sample">SAMPLE</span></div>
+        <div class="d-body">
+          <div class="d-cmd"><span class="d-prompt">$</span>airauth sign --document nda.pdf</div>
+          <div class="d-pipe">
+            <span class="d-stage on">enrol</span><span class="d-link"><i></i></span><span class="d-stage on">draw in air</span><span class="d-link"><i></i></span><span class="d-stage on">match</span><span class="d-link"><i></i></span><span class="d-stage on">sealed</span>
+          </div>
+          <div class="d-draft show live">
+            <span class="d-label">VERIFIED BY AIRAUTH</span>
+            <h5>nda.pdf · signed</h5>
+            <p>Signature matched the enrolled template.</p>
+            <p>Seal and unique code on every page.</p>
+            <span class="d-pill">✓ seal applied</span>
+          </div>
+          <div class="d-log"><span class="d-label">SIGNING LOG</span>
+            <p class="show"><span class="t">[00:01]</span>fingertip tracked · pinch to draw</p>
+            <p class="show"><span class="t">[00:04]</span>trajectory matched · DTW within threshold</p>
+            <p class="show ok"><span class="t">[00:05]</span>SHA-256 verified · seal applied</p>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="p-body">
+        <div class="p-idx">PROJECT - 05 · 2026 · BE MINI PROJECT</div>
+        <h3>AirAuth</h3>
+        <p class="p-desc">Wet-ink signatures do not work for remote documents, and a typed name proves nothing. AirAuth signs PDFs with a gesture instead: enrol once with a 3-pass air signature, then draw your signature in the air in front of a webcam. MediaPipe tracks the fingertip and pinch-to-draw captures the stroke; DTW matching compares it against the template, encrypted with AES-GCM, and a SHA-256 hash plus a Verified by AirAuth seal with a unique code on every page proves the document has not been tampered with. Anyone can check a signed document on the public verification portal, no login needed. Built as my BE mini project with FastAPI, Vite and React, and Turso.</p>
+        <div class="p-metrics"><div><b>3</b><span>enrolment passes</span></div><div><b>4</b><span>roles and dashboards</span></div><div><b>23</b><span>backend tests passing</span></div></div>
+        <div class="p-flow"><span>enrol</span><i>→</i><span>sign in air</span><i>→</i><span>verify</span><i>→</i><span>seal</span></div>
+        <div class="p-outcome"><b>OUTCOME</b>A working signing flow: 3-pass enrolment, air-drawn signing matched against encrypted templates, and tamper-evident sealed PDFs that anyone can verify, no login needed.</div>
+        <div class="p-tags"><span>Python</span><span>FastAPI</span><span>React</span><span>MediaPipe</span><span>Turso</span></div>
+        <div class="p-foot"><span class="p-link">▸ PIPELINE: ENROL → SIGN IN AIR → VERIFY → SEAL</span><a class="p-code" href="https://airauth-web.vercel.app/" target="_blank" rel="noopener">live site →</a><a class="p-code" href="https://github.com/shaurya-tiwarii/airauth" target="_blank" rel="noopener">view code on github →</a></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -882,32 +918,38 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
 <!-- ARCHIVE -->
 <section id="archive">
   <div class="sec-head rv"><span class="sec-num">04</span><h2 class="sec-title">earlier <span class="thin">builds</span></h2></div>
-  <p class="sec-sub rv">Before the AI work came four builds that taught me the fundamentals: small, unglamorous, and mine, and I wouldn't trade them.</p>
+  <p class="sec-sub rv">Four builds that taught me the fundamentals, plus one that put the AI ideas to work: small, unglamorous, and mine, and I wouldn't trade them.</p>
   <div class="arch-grid">
     <article class="arch rv">
-      <div class="a-idx">PROJECT - 05</div><h3>FOODONA</h3>
+      <div class="a-idx">PROJECT - 06</div><h3>FOODONA</h3>
       <p>A food donation platform connecting donors, recipients and NGOs. Role-based access built with Flask and SQLite, where donations move from created to accepted to collected or delivered.</p>
       <div class="p-tags"><span>Flask</span><span>SQLite</span><span>Python</span></div>
     </article>
     <article class="arch rv">
-      <div class="a-idx">PROJECT - 06</div><h3>Bug Tracking System</h3>
+      <div class="a-idx">PROJECT - 07</div><h3>Bug Tracking System</h3>
       <p>A bug tracker with Admin, Tester and Developer roles, where issues move from new to in progress to resolved to closed. Java, JDBC and MySQL. You'll recognize the shape.</p>
       <div class="p-tags"><span>Java</span><span>JDBC</span><span>MySQL</span></div>
     </article>
     <article class="arch rv">
-      <div class="a-idx">PROJECT - 07</div><h3>ExpenseEase</h3>
+      <div class="a-idx">PROJECT - 08</div><h3>ExpenseEase</h3>
       <p>A desktop expense manager with CSV storage, budget alerts and spending graphs. Python, Tkinter, Pandas. Nothing fancy. It works.</p>
       <div class="p-tags"><span>Python</span><span>Tkinter</span><span>Pandas</span></div>
     </article>
     <article class="arch rv">
-      <div class="a-idx">PROJECT - 08</div><h3>Workout Tracker</h3>
+      <div class="a-idx">PROJECT - 09</div><h3>Workout Tracker</h3>
       <p>A workout logger in Java Swing that tracks your sets, reps and weight over time, with progress reports. Simple.</p>
       <div class="p-tags"><span>Java</span><span>Swing</span></div>
+    </article>
+    <article class="arch rv">
+      <div class="a-idx">PROJECT - 10</div><h3>Interview Coach</h3>
+      <p>An AI mock interview coach: 150 questions across 6 roles, 5 per session, with faster-whisper speech-to-text and Gemini scoring on the same rubric whether you speak or write your answer. Built as my AI/DS mini project.</p>
+      <div class="p-tags"><span>Python</span><span>FastAPI</span><span>Whisper</span><span>Gemini</span></div>
+      <div class="p-foot"><a class="p-code" href="https://interview-coach-1ej3.onrender.com" target="_blank" rel="noopener">live site →</a><a class="p-code" href="https://github.com/shaurya-tiwarii/interview-coach" target="_blank" rel="noopener">view code on github →</a></div>
     </article>
   </div>
 </section>
 
-<div class="divider" aria-hidden="true"><span>python · fastapi · gemini · docker · postgres · langchain · chromadb · whisper ·</span></div>
+<div class="divider" aria-hidden="true"><span>python · fastapi · gemini · docker · postgres · langchain · chromadb · whisper · mediapipe · turso ·</span></div>
 
 
 <section id="stack">
