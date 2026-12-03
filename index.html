@@ -565,7 +565,7 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
 
 <!-- CURSOR + CANVAS -->
 <div class="cur-ring"></div><div class="cur-dot"></div>
-<canvas id="net"></canvas>
+<canvas id="net" aria-hidden="true"></canvas>
 
 <!-- SOCIAL ICONS -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -695,7 +695,7 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
       <div class="now-top"><span class="now-tag">MAJOR PROJECT · IN PROGRESS</span></div>
       <h3>AURA <span> - visibility autopilot</span></h3>
       <p>AI platform that takes a small business from crawl → recommend → generate → verify → publish, with human approval before anything goes live.</p>
-      <div class="now-status"><b>STATUS</b>Everything's green locally: database, API and frontend all up, with 81/81 automated backend checks passing.</div>
+      <div class="now-status"><b>STATUS</b>Live on Vercel, API and database up, with 81/81 automated backend checks passing.</div>
       <span class="now-link">↓ see it in selected work</span>
     </a>
   </div>
@@ -742,7 +742,7 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
       <div class="p-body">
         <div class="p-idx">PROJECT - 01 · 2026 · MAJOR PROJECT</div>
         <h3>AURA</h3>
-        <p class="p-desc">Small businesses are invisible where customers now search: inside AI answers, not just Google rankings. AURA fixes that. A rule-based engine audits SEO (metadata, schema, links, images) and AI-search readiness (FAQs, semantic structure, completeness), then a 5-stage pipeline (crawl, recommend, generate, verify, publish) acts on it: Gemini drafts the content, a human approves before anything ships, and scheduled publishing keeps it fresh. It's my final-year major project, built with FastAPI, Next.js, PostgreSQL and Supabase, fully Dockerized.</p>
+        <p class="p-desc">Small businesses are invisible where customers now search: inside AI answers, not just Google rankings. AURA fixes that. A rule-based engine audits SEO (metadata, schema, links, images) and AI-search readiness (FAQs, semantic structure, completeness), then a 5-stage pipeline (crawl, recommend, generate, verify, publish) acts on it: Gemini drafts the content, a human approves before anything ships, and scheduled publishing keeps it fresh. It's my final-year major project, built with FastAPI, Next.js, PostgreSQL and Supabase, Dockerized locally.</p>
         <div class="p-metrics"><div><b>5</b><span>pipeline stages</span></div><div><b>81/81</b><span>automated checks</span></div><div><b>11/11</b><span>unit tests</span></div></div>
         <div class="p-flow"><span>crawl</span><i>→</i><span>recommend</span><i>→</i><span>generate</span><i>→</i><span>verify</span><i>→</i><span>publish</span></div>
         <div class="p-outcome"><b>OUTCOME</b>Proved reliability with 81/81 automated checks and 11/11 unit tests across a Dockerized 3-service stack (FastAPI, Next.js, PostgreSQL) with Supabase auth.</div>
@@ -924,6 +924,7 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
       <div class="a-idx">PROJECT - 06</div><h3>FOODONA</h3>
       <p>A food donation platform connecting donors, recipients and NGOs. Role-based access built with Flask and SQLite, where donations move from created to accepted to collected or delivered.</p>
       <div class="p-tags"><span>Flask</span><span>SQLite</span><span>Python</span></div>
+      <div class="p-foot"><a class="p-code" href="https://github.com/shaurya-tiwarii/foodona" target="_blank" rel="noopener">view code on github →</a></div>
     </article>
     <article class="arch rv">
       <div class="a-idx">PROJECT - 07</div><h3>Bug Tracking System</h3>
@@ -934,11 +935,13 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
       <div class="a-idx">PROJECT - 08</div><h3>ExpenseEase</h3>
       <p>A desktop expense manager with CSV storage, budget alerts and spending graphs. Python, Tkinter, Pandas. Nothing fancy. It works.</p>
       <div class="p-tags"><span>Python</span><span>Tkinter</span><span>Pandas</span></div>
+      <div class="p-foot"><a class="p-code" href="https://github.com/shaurya-tiwarii/expenseease" target="_blank" rel="noopener">view code on github →</a></div>
     </article>
     <article class="arch rv">
       <div class="a-idx">PROJECT - 09</div><h3>Workout Tracker</h3>
       <p>A workout logger in Java Swing that tracks your sets, reps and weight over time, with progress reports. Simple.</p>
       <div class="p-tags"><span>Java</span><span>Swing</span></div>
+      <div class="p-foot"><a class="p-code" href="https://github.com/shaurya-tiwarii/workout-tracker" target="_blank" rel="noopener">view code on github →</a></div>
     </article>
     <article class="arch rv">
       <div class="a-idx">PROJECT - 10</div><h3>Interview Coach</h3>
@@ -1088,7 +1091,7 @@ var skills=['PYTHON','JAVASCRIPT','LANGCHAIN','CHROMADB','GEMINI','WHISPER','FAS
 var track=document.getElementById('mtrack'),html='';
 for(var k=0;k<2;k++)skills.forEach(function(s){html+='<span><b>✦</b> '+s+'</span>';});
 track.innerHTML=html;
-var now=['QUERYPILOT ◉ IN PROGRESS','AURA ◉ MAJOR PROJECT','DEBUGGED AT 2AM','4 AI-POWERED SYSTEMS','RUNS ON COFFEE','MUMBAI / REMOTE'];
+var now=['QUERYPILOT ◉ IN PROGRESS','AURA ◉ MAJOR PROJECT','DEBUGGED AT 2AM','6 AI-POWERED SYSTEMS','RUNS ON COFFEE','MUMBAI / REMOTE'];
 var track2=document.getElementById('mtrack2'),html2='';
 for(var k2=0;k2<2;k2++)now.forEach(function(s){html2+='<span><b>✦</b> '+s+'</span>';});
 track2.innerHTML=html2;
