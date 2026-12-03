@@ -643,7 +643,7 @@ footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;justify-co
 
 <!-- STATS -->
 <div class="stats">
-  <div class="stat rv"><div class="n" data-count="10">0</div><div class="l">PROJECTS BUILT</div></div>
+  <div class="stat rv"><div class="n" data-count="10" data-suffix="+">0</div><div class="l">PROJECTS BUILT</div></div>
   <div class="stat rv"><div class="n" data-count="2">0</div><div class="l">IN ACTIVE DEVELOPMENT</div></div>
   <div class="stat rv"><div class="n" data-count="6">0</div><div class="l">AI-POWERED SYSTEMS</div></div>
   <div class="stat rv"><div class="n">’27</div><div class="l">GRADUATING · B.E. IT</div></div>
@@ -1099,7 +1099,7 @@ var statIO=new IntersectionObserver(function(es){es.forEach(function(e){
   if(e.isIntersecting&&!counted){counted=true;
     document.querySelectorAll('.stat .n[data-count]').forEach(function(el){
       var target=parseInt(el.getAttribute('data-count'),10),v=0;
-      var iv=setInterval(function(){v+=Math.max(1,Math.round(target/24));if(v>=target){v=target;clearInterval(iv);}el.textContent=v;},45);
+      var iv=setInterval(function(){v+=Math.max(1,Math.round(target/24));if(v>=target){v=target;clearInterval(iv);}el.textContent=v+(el.getAttribute('data-suffix')||'');},45);
     });
     statIO.disconnect();
   }});},{threshold:0.4});
